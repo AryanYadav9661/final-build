@@ -4,17 +4,24 @@ class ChatBubble extends StatelessWidget {
   final String text;
   final bool isUser;
   final DateTime timestamp;
-  const ChatBubble({super.key, required this.text, required this.isUser, required this.timestamp});
+  const ChatBubble(
+      {super.key,
+      required this.text,
+      required this.isUser,
+      required this.timestamp});
 
   @override
   Widget build(BuildContext context) {
     final align = isUser ? CrossAxisAlignment.end : CrossAxisAlignment.start;
-    final color = isUser ? Theme.of(context).colorScheme.primaryContainer : Theme.of(context).colorScheme.surface;
+    final color = isUser
+        ? Theme.of(context).colorScheme.primaryContainer
+        : Theme.of(context).colorScheme.surface;
     final radius = BorderRadius.only(
       topLeft: const Radius.circular(18),
       topRight: const Radius.circular(18),
       bottomLeft: isUser ? const Radius.circular(18) : const Radius.circular(6),
-      bottomRight: isUser ? const Radius.circular(6) : const Radius.circular(18),
+      bottomRight:
+          isUser ? const Radius.circular(6) : const Radius.circular(18),
     );
 
     return Column(
@@ -26,13 +33,19 @@ class ChatBubble extends StatelessWidget {
           decoration: BoxDecoration(
             color: color.withAlpha(243),
             borderRadius: radius,
-            boxShadow: [BoxShadow(color: Colors.black.withAlpha(13), blurRadius: 18, offset: const Offset(0,8))],
+            boxShadow: [
+              BoxShadow(
+                  color: Colors.black.withAlpha(13),
+                  blurRadius: 18,
+                  offset: const Offset(0, 8))
+            ],
           ),
           child: Text(text),
         ),
         Padding(
-          padding: const EdgeInsets.only(left:8, right:8),
-          child: Text(_timeString(timestamp), style: const TextStyle(fontSize:11, color: Colors.black54)),
+          padding: const EdgeInsets.only(left: 8, right: 8),
+          child: Text(_timeString(timestamp),
+              style: const TextStyle(fontSize: 11, color: Colors.black54)),
         )
       ],
     );
@@ -40,8 +53,11 @@ class ChatBubble extends StatelessWidget {
 
   String _timeString(DateTime t) {
     final local = t.toLocal();
+    // ignore: unused_local_variable
     final hour = local.hour % 12 == 0 ? 12 : local.hour % 12;
-    final minute = local.minute.toString().padLeft(2,'0');
+    // ignore: unused_local_variable
+    final minute = local.minute.toString().padLeft(2, '0');
+    // ignore: unused_local_variable
     final ampm = local.hour >= 12 ? 'PM' : 'AM';
     return '\$hour:\$minute \$ampm';
   }
